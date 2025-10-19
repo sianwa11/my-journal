@@ -4,17 +4,19 @@
 
 **My Journal** is a minimalist web application designed for private reflection and daily thoughts. Built with security and simplicity in mind, it ensures your personal entries remain truly personal with a single-user architecture and robust authentication.
 
-## ✨ Why My Journal?
+## Motivation
 
-- **🔒 Privacy First**: Single-user system ensures your thoughts stay private
-- **🚀 Lightning Fast**: Built with Go for optimal performance
-- **🎨 Clean Interface**: Beautiful, distraction-free writing experience
-- **☁️ Cloud Ready**: Deploy anywhere with Docker and cloud support
-- **📱 Responsive**: Works seamlessly on desktop and mobile
+I've always believed in the power of journaling, but I was frustrated with existing solutions. Most journaling apps are either:
+- **Too complex** - Loaded with features I don't need
+- **Not private enough** - Multi-user systems with potential data exposure  
+- **Cloud-dependent** - Requiring subscriptions and trusting third parties with my thoughts
+- **Resource heavy** - Bloated with unnecessary frameworks and dependencies
 
----
+I wanted something **simple, fast, and completely private**. A place where I could write without distractions, knowing my thoughts would never be shared, analyzed, or monetized. 
 
-## 🚀 Quick Start
+So I built **My Journal** - a single-user system that runs anywhere, loads instantly, and keeps your entries truly yours. No accounts to manage, no data to leak, no subscriptions to pay. Just you, your thoughts, and a clean writing experience.
+
+## Quick Start
 
 Get up and running in under 5 minutes:
 
@@ -41,89 +43,57 @@ go run main.go
 
 **🎉 That's it!** Open [http://localhost:8080](http://localhost:8080) and start journaling.
 
----
+## Usage
 
-## 💻 Tech Stack
+### First Time Setup
 
-| Component | Technology |
-|-----------|------------|
-| **Backend** | Go 1.24+ |
-| **Database** | SQLite / Turso (libSQL) |
-| **Frontend** | HTML Templates + Tailwind CSS |
-| **Auth** | JWT + bcrypt |
-| **Deployment** | Docker + Google Cloud Run |
-| **Migrations** | Goose |
+1. **Create Account**: Navigate to the app and create your single user account
+2. **Login**: Use your credentials to access your journal
+3. **Start Writing**: Begin creating your personal journal entries
 
----
+### Creating Entries
 
-## 📋 Prerequisites
+- Click **"New Entry"** to start writing
+- Add a **title** and write your thoughts
+- **Save** your entry when finished
+- **Edit** or **delete** entries anytime
 
-- **Go** 1.24 or higher
-- **Node.js** 18+ (for Tailwind CSS)
-- **Docker** (optional, for containerized deployment)
-- **Google Cloud CLI** (optional, for cloud deployment)
+### Managing Your Journal
 
----
+- **View All Entries**: Browse your journal history on the dashboard
+- **Search**: Find specific entries by title or content
+- **Export**: Download your entries for backup
+- **Security**: Logout when finished to keep your thoughts secure
 
-## 🛠️ Development Setup
+### API Usage
 
-### Local Development
+If you prefer programmatic access:
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/sianwa11/my-journal.git
-   cd my-journal
-   ```
+```bash
+# Create user (first time only)
+curl -X POST http://localhost:8080/api/users \
+  -H "Content-Type: application/json" \
+  -d '{"name":"yourname","password":"yourpassword"}'
 
-2. **Install dependencies**
-   ```bash
-   # Go modules
-   go mod download
-   
-   # Node.js packages for Tailwind
-   npm install
-   ```
+# Login to get JWT token
+curl -X POST http://localhost:8080/api/login \
+  -H "Content-Type: application/json" \
+  -d '{"name":"yourname","password":"yourpassword"}'
 
-3. **Environment configuration**
-   
-   Create `.env` file:
-   ```env
-   DATABASE_URL=./data/my-journal.db
-   JWT_SECRET=your-super-secret-jwt-key-here
-   PORT=8080
-   ```
+# Create a journal entry
+curl -X POST http://localhost:8080/api/entries \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN" \
+  -d '{"title":"My Day","content":"Today was amazing..."}'
 
-4. **Database setup**
-   ```bash
-   # Install migration tool
-   go install github.com/pressly/goose/v3/cmd/goose@latest
-   
-   # Run migrations
-   ./scripts/migrateup.sh
-   ```
+# Get all entries
+curl -H "Authorization: Bearer YOUR_JWT_TOKEN" \
+  http://localhost:8080/api/entries
+```
 
-5. **CSS compilation**
-   ```bash
-   # Development (with watch)
-   npx tailwindcss -i ./static/css/input.css -o ./static/css/output.css --watch
-   
-   # Production build
-   npx tailwindcss -i ./static/css/input.css -o ./static/css/output.css --minify
-   ```
+### Production Deployment
 
-6. **Start the application**
-   ```bash
-   go run main.go
-   ```
-
-   📱 **Access:** [http://localhost:8080](http://localhost:8080)
-
----
-
-## 🚀 Production Deployment
-
-### 🐳 Docker Deployment
-
+#### Docker Deployment
 ```bash
 # Build production assets
 ./scripts/buildprod.sh
@@ -138,38 +108,89 @@ docker run -p 8080:8080 \
   my-journal
 ```
 
-### ☁️ Google Cloud Run
+#### Google Cloud Run
+```bash
+# Configure GitHub Secrets: GCP_CREDENTIALS, DB_URL
+# Push to main branch for automated deployment
+git push origin main
+```
 
-**Automated CI/CD** is configured via GitHub Actions:
+## Contributing
 
-1. **Configure GitHub Secrets:**
-   - `GCP_CREDENTIALS`: Service account JSON
-   - `DB_URL`: Database connection string
+We welcome contributions! Here's how to get started:
 
-2. **Deploy:**
-   ```bash
-   git push origin main
-   ```
+### Getting Started
 
-3. **Automatic pipeline:**
-   - ✅ Build application & CSS
-   - ✅ Create & push Docker image
-   - ✅ Run database migrations
-   - ✅ Deploy to Cloud Run
+1. **Fork** the repository
+2. **Clone** your fork locally
+3. **Create** a feature branch (`git checkout -b feature/amazing-feature`)
+4. **Set up** your development environment (see Quick Start)
+
+### Development Guidelines
+
+- **Code Style**: Follow Go best practices and run `go fmt`
+- **Testing**: Add tests for new features
+- **Documentation**: Update README and code comments
+- **Commits**: Write clear, descriptive commit messages
+
+### Types of Contributions
+
+- 🐛 **Bug fixes**
+- ✨ **New features**
+- 📚 **Documentation improvements**
+- 🎨 **UI/UX enhancements**
+- 🔧 **Performance optimizations**
+
+### Submitting Changes
+
+1. **Test** your changes locally
+2. **Commit** your changes (`git commit -m 'Add amazing feature'`)
+3. **Push** to your branch (`git push origin feature/amazing-feature`)
+4. **Open** a Pull Request with a clear description
+
+### Development Setup
+
+```bash
+# Clone your fork
+git clone https://github.com/YOUR_USERNAME/my-journal.git
+cd my-journal
+
+# Add upstream remote
+git remote add upstream https://github.com/sianwa11/my-journal.git
+
+# Install dependencies
+go mod download && npm install
+
+# Set up environment
+echo "DATABASE_URL=./data/my-journal.db" > .env
+echo "JWT_SECRET=dev-secret-key" >> .env
+
+# Run migrations
+./scripts/migrateup.sh
+
+# Start development server
+go run main.go
+```
+
+### Code Review Process
+
+1. All submissions require review
+2. We may suggest changes or improvements
+3. Once approved, your PR will be merged
+4. Your contribution will be credited
 
 ---
 
-## 🗃️ Database Configuration
+## 💻 Tech Stack
 
-### SQLite (Development)
-```env
-DATABASE_URL=./data/my-journal.db
-```
-
-### Turso (Production)
-```env
-DATABASE_URL=libsql://your-database.turso.io?authToken=your-token
-```
+| Component | Technology |
+|-----------|------------|
+| **Backend** | Go 1.24+ |
+| **Database** | SQLite / Turso (libSQL) |
+| **Frontend** | HTML Templates + Tailwind CSS |
+| **Auth** | JWT + bcrypt |
+| **Deployment** | Docker + Google Cloud Run |
+| **Migrations** | Goose |
 
 ---
 
@@ -213,25 +234,6 @@ my-journal/
 
 ---
 
-## 🤝 Contributing
-
-We welcome contributions! Here's how to get started:
-
-1. **Fork** the repository
-2. **Create** a feature branch (`git checkout -b feature/amazing-feature`)
-3. **Commit** your changes (`git commit -m 'Add amazing feature'`)
-4. **Push** to the branch (`git push origin feature/amazing-feature`)
-5. **Open** a Pull Request
-
-### Development Guidelines
-
-- Write clear, descriptive commit messages
-- Add tests for new features
-- Follow Go best practices and formatting
-- Update documentation as needed
-
----
-
 ## 📝 License
 
 This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
@@ -243,8 +245,6 @@ This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) 
 Having issues? We're here to help!
 
 - 🐛 **Bug Reports**: [Open an issue](https://github.com/sianwa11/my-journal/issues)
-- 💡 **Feature Requests**: [Start a discussion](https://github.com/sianwa11/my-journal/discussions)
-- 📚 **Documentation**: Check our [Wiki](https://github.com/sianwa11/my-journal/wiki)
 
 ---
 
