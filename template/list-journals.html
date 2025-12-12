@@ -6,6 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Journals - {{ .Title }}</title>
   <link href="/static/css/output.css" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1/dayjs.min.js"></script>
+
 </head>
 
 <body class="bg-white min-h-screen flex flex-col">
@@ -143,11 +146,7 @@
       row.className = 'group py-4 border-b border-gray-100 last:border-b-0 hover:bg-gray-50 transition-colors cursor-pointer';
 
       // Format date
-      const createdDate = new Date(journal.created_at).toLocaleDateString('en-US', {
-        year: 'numeric',
-        month: 'short',
-        day: 'numeric'
-      });
+      const createdDate = dayjs(journal.created_at).format('MMM D, YYYY');
 
       row.innerHTML = `
         <div class="flex items-center justify-between px-4">
